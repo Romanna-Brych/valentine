@@ -277,7 +277,21 @@
         if (d < 140) moveNo(e.clientX, e.clientY);
       });
 
+      // для мобілок
+      zone.addEventListener("pointerdown", (e) => {
+        moveNo(e.clientX, e.clientY);
+      });
+      zone.addEventListener(
+        "touchstart",
+        (e) => {
+          const touch = e.touches[0];
+          moveNo(touch.clientX, touch.clientY);
+        },
+        { passive: true },
+      );
+
       noBtn.addEventListener("click", (e) => e.preventDefault());
+      noBtn.addEventListener("touchstart", (e) => e.preventDefault());
 
       /* ---------- YES CLICK ---------- */
       yesBtn.addEventListener("click", () => {
