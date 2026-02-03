@@ -38,8 +38,11 @@
       }
 
       body.after-yes {
-        display: block;
-        overflow: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-items: start;
+        justify-items: center;
+
         -webkit-overflow-scrolling: touch;
       }
 
@@ -130,12 +133,6 @@
         background: var(--yesHover);
       }
 
-      #noBtn {
-        left: 62%;
-        background: #e5e7eb;
-        color: #111827;
-      }
-
       .hint {
         margin-top: 10px;
         font-size: 13px;
@@ -154,15 +151,13 @@
       }
 
       .fireworks {
-        .fireworks {
-          width: 100%;
-          max-width: 380px;
-          max-height: 55svh;
-          object-fit: contain;
-          margin: 12px auto 0;
-          display: block;
-          border-radius: 16px;
-        }
+        width: 100%;
+        max-width: 380px;
+        max-height: 55svh;
+        object-fit: contain;
+        margin: 12px auto 0;
+        display: block;
+        border-radius: 16px;
       }
 
       #noBtn {
