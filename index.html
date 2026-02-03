@@ -68,6 +68,26 @@
         margin: 12px 0 18px;
       }
 
+      .sub {
+        font-size: clamp(15px, 2.5vw, 18px);
+        color: #ff3b7a;
+        font-weight: 600;
+        margin-bottom: 18px;
+        line-height: 1.6;
+        animation: fadeIn 0.8s ease both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .button-zone {
         position: relative;
         width: min(520px, 92%);
