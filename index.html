@@ -32,8 +32,15 @@
         place-items: center;
         background: radial-gradient(circle at top, var(--bg2), var(--bg1));
         font-family: system-ui, sans-serif;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: hidden;
         padding: 16px;
+      }
+
+      body.after-yes {
+        display: block;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       /* FULL-SCREEN CONFETTI CANVAS */
@@ -147,9 +154,15 @@
       }
 
       .fireworks {
-        width: min(380px, 90vw);
-        margin: 0 auto;
-        display: block;
+        .fireworks {
+          width: 100%;
+          max-width: 380px;
+          max-height: 55svh;
+          object-fit: contain;
+          margin: 12px auto 0;
+          display: block;
+          border-radius: 16px;
+        }
       }
 
       #noBtn {
@@ -375,9 +388,10 @@
 
       /* ---------- YES CLICK ---------- */
       yesBtn.addEventListener("click", () => {
+        document.body.classList.add("after-yes"); // ⬅️ ОЦЕ
+
         zone.style.display = "none";
         hint.style.display = "none";
-
         noJoke.style.display = "none";
         noJoke.textContent = "";
 
