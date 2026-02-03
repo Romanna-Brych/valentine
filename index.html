@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -132,6 +132,18 @@
         display: block;
       }
 
+      #noBtn {
+        left: 62%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #e5e7eb;
+        color: #111827;
+      }
+
+      #noJoke {
+        transition: opacity 0.25s ease;
+      }
+
       @keyframes pop {
         from {
           transform: scale(0.96);
@@ -159,18 +171,20 @@
       >
       </lottie-player>
 
-      <h1>Kit will you be my valentine?</h1>
+      <h1>Кіт, будеш моєю валентинкою?</h1>
+      <p class="sub">Обіцяю: буде тепло, смачно і багато обіймів.</p>
 
       <section class="button-zone" id="zone">
-        <button id="yesBtn">Yes</button>
-        <button id="noBtn">No</button>
+        <button id="yesBtn">Так</button>
+        <button id="noBtn">Ні</button>
       </section>
 
       <!-- HINT (ONLY FIRST SECTION) -->
-      <div class="hint" id="hint">“No” seems a bit shy 😈</div>
+      <div class="hint" id="hint">Підказка: «Ні» трохи соромиться 😈</div>
+      <div class="hint" id="noJoke" style="display: none"></div>
 
       <section class="result" id="result">
-        <h2>YAY! 🎉</h2>
+        <h2>Ураа! 🎉</h2>
         <img
           class="fireworks"
           src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWsyd3V6bjlleW1sMXRreGkxbDBxeGZzYnpnNDFzOWZrYzhmYzA2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kSaS8zTdMJ0DdNyIGb/giphy.gif"
@@ -185,6 +199,43 @@
       const noBtn = document.getElementById("noBtn");
       const result = document.getElementById("result");
       const hint = document.getElementById("hint");
+      const noJoke = document.getElementById("noJoke");
+
+      // jokes
+      let noAttempts = 0;
+
+      const jokes = [
+        "Ну не так близько 😳",
+        "Ой-ой, я тікаю! 🙈",
+        "Нє-нє-нє 😄",
+        "Майже впіймав 😈",
+        "Хіба можна таке ігнорувати? 💖",
+      ];
+
+      let hoverCount = 0;
+      let lastJokeIndex = -1;
+      let lastJokeTime = 0;
+
+      const JOKE_COOLDOWN = 1200;
+
+      function showHoverJoke() {
+        const now = Date.now();
+
+        // якщо ще не пройшов cooldown
+        if (now - lastJokeTime < JOKE_COOLDOWN) return;
+
+        lastJokeTime = now;
+
+        let index;
+        do {
+          index = Math.floor(Math.random() * jokes.length);
+        } while (index === lastJokeIndex);
+
+        lastJokeIndex = index;
+
+        noJoke.style.display = "block";
+        noJoke.textContent = jokes[index];
+      }
 
       /* ---------- CONFETTI (FIXED FULL SCREEN) ---------- */
       const confettiCanvas = document.getElementById("confettiCanvas");
@@ -263,40 +314,53 @@
 
         noBtn.style.left = newLeft + "px";
         noBtn.style.top = newTop + "px";
-        noBtn.style.transform = "none";
+        noBtn.style.transform = "translateY(0)";
 
         growYes();
       }
 
       zone.addEventListener("pointermove", (e) => {
+        // тільки десктоп (мишка)
+        if (e.pointerType !== "mouse") return;
+
         const b = noBtn.getBoundingClientRect();
         const d = Math.hypot(
           b.left + b.width / 2 - e.clientX,
           b.top + b.height / 2 - e.clientY,
         );
-        if (d < 140) moveNo(e.clientX, e.clientY);
+
+        if (d < 140) {
+          moveNo(e.clientX, e.clientY);
+          showHoverJoke();
+        }
       });
 
       // для мобілок
       zone.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return;
+
         moveNo(e.clientX, e.clientY);
+        showHoverJoke();
       });
+
       zone.addEventListener(
         "touchstart",
         (e) => {
-          const touch = e.touches[0];
-          moveNo(touch.clientX, touch.clientY);
+          const t = e.touches[0];
+          moveNo(t.clientX, t.clientY);
+          showHoverJoke();
         },
         { passive: true },
       );
 
-      noBtn.addEventListener("click", (e) => e.preventDefault());
-      noBtn.addEventListener("touchstart", (e) => e.preventDefault());
-
       /* ---------- YES CLICK ---------- */
       yesBtn.addEventListener("click", () => {
         zone.style.display = "none";
-        hint.style.display = "none"; // HIDE THE HINT
+        hint.style.display = "none";
+
+        noJoke.style.display = "none";
+        noJoke.textContent = "";
+
         result.style.display = "block";
         resizeConfettiCanvas();
         fullScreenConfetti();
